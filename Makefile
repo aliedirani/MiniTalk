@@ -1,0 +1,48 @@
+NAME_SERVER = server
+NAME_CLIENT = client
+NAME_SERVER_BONUS = server_bonus
+NAME_CLIENT_BONUS = client_bonus
+
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+
+COMMON_SRCS = utils.c signal_setup.c
+SERVER_SRCS = server.c
+CLIENT_SRCS = client.c
+SERVER_BONUS_SRCS = server_bonus.c utf8_utils.c
+CLIENT_BONUS_SRCS = client_bonus.c
+
+SERVER_OBJS = $(SERVER_SRCS:.c=.o) $(COMMON_SRCS:.c=.o)
+CLIENT_OBJS = $(CLIENT_SRCS:.c=.o) $(COMMON_SRCS:.c=.o)
+SERVER_BONUS_OBJS = $(SERVER_BONUS_SRCS:.c=.o) $(COMMON_SRCS:.c=.o)
+CLIENT_BONUS_OBJS = $(CLIENT_BONUS_SRCS:.c=.o) $(COMMON_SRCS:.c=.o)
+
+all: $(NAME_SERVER) $(NAME_CLIENT)
+
+$(NAME_SERVER): $(SERVER_OBJS)
+	$(CC) $(CFLAGS) $(SERVER_OBJS) -o $(NAME_SERVER)
+
+$(NAME_CLIENT): $(CLIENT_OBJS)
+	$(CC) $(CFLAGS) $(CLIENT_OBJS) -o $(NAME_CLIENT)
+
+bonus: $(NAME_SERVER_BONUS) $(NAME_CLIENT_BONUS)
+
+$(NAME_SERVER_BONUS): $(SERVER_BONUS_OBJS)
+	$(CC) $(CFLAGS) $(SERVER_BONUS_OBJS) -o $(NAME_SERVER_BONUS)
+
+$(NAME_CLIENT_BONUS): $(CLIENT_BONUS_OBJS)
+	$(CC) $(CFLAGS) $(CLIENT_BONUS_OBJS) -o $(NAME_CLIENT_BONUS)
+
+%.o: %.c minitalk.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(SERVER_OBJS) $(CLIENT_OBJS) $(SERVER_BONUS_OBJS) $(CLIENT_BONUS_OBJS)
+
+fclean: clean
+	rm -f $(NAME_SERVER) $(NAME_CLIENT) $(NAME_SERVER_BONUS) \
+		$(NAME_CLIENT_BONUS)
+
+re: fclean all
+
+.PHONY: all bonus clean fclean re

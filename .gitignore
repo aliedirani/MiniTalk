@@ -1,0 +1,17 @@
+# Build artifacts
+*.o
+server
+client
+server_bonus
+client_bonus
+
+# Local app metadata
+.agents/
+
+# Old local copies
+minitalk/
+minitalk.zip
+
+# OS files
+Thumbs.db
+.DS_Store
