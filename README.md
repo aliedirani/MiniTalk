@@ -1,33 +1,62 @@
-# Minitalk
+<p align="center">
+  <img src="./assets/banner.svg" alt="MiniTalk banner" width="100%" />
+</p>
 
-> A 42 School inter-process communication project built with UNIX signals only.
+<p align="center">
+  <img src="https://img.shields.io/badge/language-C-0f766e?style=for-the-badge" alt="C badge" />
+  <img src="https://img.shields.io/badge/build-Makefile-f59e0b?style=for-the-badge" alt="Makefile badge" />
+  <img src="https://img.shields.io/badge/ipc-UNIX%20Signals-ef4444?style=for-the-badge" alt="UNIX signals badge" />
+  <img src="https://img.shields.io/badge/bonus-UTF--8-2563eb?style=for-the-badge" alt="UTF-8 badge" />
+  <img src="https://img.shields.io/badge/school-42-111827?style=for-the-badge" alt="42 badge" />
+</p>
+
+<p align="center">
+  A compact 42 School IPC project where a client talks to a server using only <code>SIGUSR1</code> and <code>SIGUSR2</code>.
+</p>
 
 ## Overview
 
-Minitalk is a small client/server messaging program written in C.
-The client sends a message to the server one bit at a time using only:
+MiniTalk is a small client/server messaging project written in C.
+Instead of sockets, pipes, or shared memory, it sends data one bit at a time using UNIX signals.
 
-- `SIGUSR1` for bit `1`
-- `SIGUSR2` for bit `0`
+The idea is simple:
 
-The server rebuilds each byte from incoming signals and prints the decoded text.
+- `SIGUSR1` represents bit `1`
+- `SIGUSR2` represents bit `0`
+- the server rebuilds bytes from incoming signals
+- the client waits for acknowledgments to keep the transmission stable
+
+That makes the project feel tiny on the surface, but it is really about synchronization, bit logic, and low-level communication discipline.
+
+## Why It Is Fun
+
+- It turns process signals into a custom transmission protocol
+- It feels like building a tiny wire format from scratch
+- The bonus part pushes the idea further with UTF-8 aware output
+- The whole project stays minimal while still feeling clever
+
+## Signal Flow
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant T as Terminal
+
+    C->>S: SIGUSR1 or SIGUSR2
+    S->>C: acknowledgment
+    S->>S: rebuild current byte
+    S-->>T: print decoded character
+```
 
 ## Features
 
-| Part | What it does |
+| Part | Behavior |
 | --- | --- |
-| Mandatory | Sends and receives regular text using signal-based bit transmission |
-| Bonus | Keeps the same communication flow and adds UTF-8 aware output handling |
-| Sync | Uses acknowledgments so the client waits before sending the next bit |
-
-## How It Works
-
-1. Start the server.
-2. Copy the PID printed by the server.
-3. Run the client with that PID and a message.
-4. The client converts every character into 8 bits.
-5. Each bit is sent as a UNIX signal.
-6. The server rebuilds the character and prints the message.
+| Mandatory | Sends and receives text by rebuilding characters bit by bit |
+| Synchronization | Waits for acknowledgments before sending the next bit |
+| Bonus | Handles UTF-8 byte grouping before output |
+| Structure | Split into small utility files for a cleaner codebase |
 
 ## Build
 
@@ -53,7 +82,7 @@ Builds:
 - `server_bonus`
 - `client_bonus`
 
-## Usage
+## Quick Start
 
 ### Mandatory
 
@@ -66,7 +95,7 @@ Terminal 1:
 Terminal 2:
 
 ```bash
-./client <server_pid> "Hello from minitalk"
+./client <server_pid> "Hello from MiniTalk"
 ```
 
 ### Bonus
@@ -85,12 +114,27 @@ Terminal 2:
 
 ## Bonus UTF-8 Behavior
 
-The bonus server does not print every received byte immediately.
-Instead, it checks the first byte of a UTF-8 sequence, determines how many bytes belong to the current character, stores them, and prints the full sequence only when it is complete.
+The mandatory server can print bytes as soon as they are completed.
+The bonus server is a little smarter:
 
-This helps multi-byte characters stay grouped correctly during output.
+1. it reads the first byte of a UTF-8 sequence
+2. it detects how many bytes belong to that character
+3. it stores them until the sequence is complete
+4. it prints the full character only when all bytes are ready
 
-## Project Structure
+That keeps multi-byte characters grouped correctly during output.
+
+## Protocol Snapshot
+
+```text
+bit 1 -> SIGUSR1
+bit 0 -> SIGUSR2
+char  -> 8 transmitted bits
+end   -> '\0'
+sync  -> one acknowledgment per transmitted bit
+```
+
+## Project Layout
 
 ```text
 .
@@ -103,6 +147,8 @@ This helps multi-byte characters stay grouped correctly during output.
 |-- signal_setup.c
 |-- utf8_utils.c
 |-- Makefile
+|-- assets/
+|   `-- banner.svg
 `-- README.md
 ```
 
@@ -118,11 +164,11 @@ make re
 
 ## Technical Notes
 
-- The project uses `sigaction` for signal handling.
-- The client waits for acknowledgments before continuing transmission.
-- The mandatory and bonus parts are built as separate binaries.
-- Helper code was split into utility files to keep the source layout cleaner.
+- `sigaction` is used for signal handling
+- the client blocks until it receives acknowledgment
+- mandatory and bonus are built as separate binaries
+- helper functions are extracted into utility files to keep the main files focused
 
 ## Author
 
-Created as part of the 42 curriculum by `aeldiran`.
+Built as part of the 42 curriculum by `aeldiran`.

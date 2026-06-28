@@ -1,0 +1,50 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08131D"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="lineA" x1="125" y1="0" x2="1005" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E"/>
+      <stop offset="0.5" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="lineB" x1="125" y1="0" x2="1005" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="0.5" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#F43F5E"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="340" rx="28" fill="url(#bg)"/>
+  <rect x="18" y="18" width="1164" height="304" rx="20" stroke="#1E293B"/>
+
+  <circle cx="68" cy="56" r="7" fill="#EF4444"/>
+  <circle cx="92" cy="56" r="7" fill="#F59E0B"/>
+  <circle cx="116" cy="56" r="7" fill="#22C55E"/>
+
+  <text x="72" y="120" fill="#E2E8F0" font-family="Consolas, Menlo, Monaco, monospace" font-size="58" font-weight="700">MiniTalk</text>
+  <text x="74" y="156" fill="#94A3B8" font-family="Consolas, Menlo, Monaco, monospace" font-size="20">bit-by-bit messaging with UNIX signals only</text>
+
+  <rect x="74" y="188" width="144" height="34" rx="17" fill="#0F766E" fill-opacity="0.22" stroke="#14B8A6"/>
+  <text x="101" y="210" fill="#CCFBF1" font-family="Consolas, Menlo, Monaco, monospace" font-size="15">SIGUSR1 = 1</text>
+
+  <rect x="232" y="188" width="144" height="34" rx="17" fill="#7C2D12" fill-opacity="0.22" stroke="#FB923C"/>
+  <text x="259" y="210" fill="#FFEDD5" font-family="Consolas, Menlo, Monaco, monospace" font-size="15">SIGUSR2 = 0</text>
+
+  <rect x="390" y="188" width="180" height="34" rx="17" fill="#1D4ED8" fill-opacity="0.22" stroke="#60A5FA"/>
+  <text x="417" y="210" fill="#DBEAFE" font-family="Consolas, Menlo, Monaco, monospace" font-size="15">bonus: UTF-8 aware</text>
+
+  <path d="M622 112H676V94H738V146H810V104H874V126H932V86H1006" stroke="url(#lineA)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M622 214H690V252H760V176H836V230H908V196H1006" stroke="url(#lineB)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <rect x="634" y="254" width="372" height="38" rx="12" fill="#0B1220" stroke="#1E293B"/>
+  <text x="656" y="278" fill="#93C5FD" font-family="Consolas, Menlo, Monaco, monospace" font-size="18">./client &lt;pid&gt; "Hello from MiniTalk"</text>
+</svg>
